@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: alsalah-quran-center-db:1.0
+    container_name: alsalah-app
+    ports:
+      - "${APP_PORT:-8080}:80"
+    restart: unless-stopped
