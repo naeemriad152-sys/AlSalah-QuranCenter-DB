@@ -1,0 +1,17 @@
+# Git & CI
+.git
+.github
+.gitignore
+
+# Docs & repo files (not needed inside the image)
+docs
+*.md
+LICENSE
+Makefile
+docker-compose.yml
+
+# Editor / environment
+.vscode
+.devcontainer
+.env
+*.log
