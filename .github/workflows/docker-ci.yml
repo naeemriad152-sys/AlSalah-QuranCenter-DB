@@ -1,0 +1,44 @@
+name: Docker CI
+
+on:
+  push:
+    branches: [ "main", "feature/**" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t alsalah-quran-center-db:ci .
+
+      - name: Run container
+        run: docker run -d --name ci-app -p 8080:80 alsalah-quran-center-db:ci
+
+      - name: Wait until container is healthy
+        run: |
+          for i in $(seq 1 25); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' ci-app)
+            echo "Attempt $i - health: $status"
+            [ "$status" = "healthy" ] && exit 0
+            sleep 3
+          done
+          docker logs ci-app
+          exit 1
+
+      - name: Smoke test (health endpoint + home page)
+        run: |
+          curl -fsS http://localhost:8080/health
+          echo
+          curl -fsS http://localhost:8080/ | grep -q "مركز الصلاح" && echo "Home page OK"
+
+      - name: Show image size
+        run: docker images alsalah-quran-center-db:ci
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f ci-app || true
