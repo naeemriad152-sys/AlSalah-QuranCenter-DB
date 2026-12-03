@@ -1,0 +1,20 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+*.swp
+
+# Logs and temp files
+*.log
+tmp/
+
+# Environment secrets
+.env
+
+# Local archives
+*.zip
+*.rar
+*.7z
